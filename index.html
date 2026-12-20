@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelReplay · 16×16 Pixel Art Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="studio" role="application" aria-label="PixelReplay studio">
+
+  <!-- ── TOOLBAR ──────────────────────────────────────────── -->
+  <header class="toolbar">
+    <!-- Palette -->
+    <section class="tool-group" aria-label="Color palette">
+      <span class="label">Palette</span>
+      <div class="swatches" id="swatches">
+        <button class="swatch active" data-color="#111111" style="--c:#111111" title="Black"></button>
+        <button class="swatch" data-color="#ffffff" style="--c:#ffffff" title="White"></button>
+        <button class="swatch" data-color="#ff5f6d" style="--c:#ff5f6d" title="Red"></button>
+        <button class="swatch" data-color="#f5c14a" style="--c:#f5c14a" title="Yellow"></button>
+        <button class="swatch" data-color="#3ddc84" style="--c:#3ddc84" title="Green"></button>
+        <button class="swatch" data-color="#4fc3f7" style="--c:#4fc3f7" title="Blue"></button>
+        <button class="swatch" data-color="#9b8cff" style="--c:#9b8cff" title="Purple"></button>
+        <button class="swatch" data-color="#ff8c42" style="--c:#ff8c42" title="Orange"></button>
+      </div>
+      <label class="custom-color">
+        <span>Custom</span>
+        <input type="color" id="customColor" value="#4fc3f7" aria-label="Custom color picker" />
+      </label>
+      <button id="btnEraser" class="pill" aria-pressed="false">⌫ Eraser</button>
+    </section>
+
+    <!-- Undo / Redo -->
+    <section class="tool-group" aria-label="History controls">
+      <button id="btnUndo" class="pill" disabled title="Ctrl+Z">↶ Undo</button>
+      <button id="btnRedo" class="pill" disabled title="Ctrl+Y">↷ Redo</button>
+    </section>
+
+    <!-- Replay -->
+    <section class="tool-group" aria-label="Replay controls">
+      <button id="btnReplay" class="pill accent">▶ Replay</button>
+      <label class="speed">
+        <span>Speed</span>
+        <select id="speedSelect" aria-label="Replay speed">
+          <option value="1">1×</option>
+          <option value="2" selected>2×</option>
+          <option value="4">4×</option>
+        </select>
+      </label>
+      <button id="btnStopReplay" class="pill" disabled>■ Stop</button>
+    </section>
+
+    <!-- Clear -->
+    <section class="tool-group" aria-label="Board controls">
+      <button id="btnClear" class="pill danger">✕ Clear Board</button>
+    </section>
+  </header>
+
+  <!-- ── GRID ─────────────────────────────────────────────── -->
+  <section class="canvas-wrap">
+    <div class="grid" id="grid" role="grid" aria-label="16 by 16 pixel canvas" tabindex="0">
+      <!-- 256 cells injected by app.js with data-index="0..255" -->
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">
+      <span id="statusText">Ready</span>
+      <span class="count" id="actionCount">0 actions</span>
+    </div>
+  </section>
+
+</main>
+
+<script src="history.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
